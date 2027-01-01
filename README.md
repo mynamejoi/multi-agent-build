@@ -89,13 +89,16 @@ Claude settles the shape with you, runs the scaffold, fills in the plan and the 
 You can also run the scaffold yourself:
 
 ```bash
-python3 ~/.claude/skills/multi-agent-build/scripts/scaffold.py ~/code/habits \
+mkdir -p ~/code/habits
+python3 ~/.claude/skills/multi-agent-build/scripts/scaffold.py ~/code/habits --init \
   --project "Habits" \
   --lane "web|Web app|web/" \
   --lane "api|API server|server/,scripts/,contracts/api.md" \
   --checks "checks|Checks|tests/" \
   --git-name "Your Name" --git-email "you@users.noreply.github.com"
 ```
+
+The folder has to exist first. `--init` makes it a git repo if it isn't one yet, and changes nothing if it already is.
 
 A lane is `id|Title|paths`:
 - the id is what that agent commits as;
